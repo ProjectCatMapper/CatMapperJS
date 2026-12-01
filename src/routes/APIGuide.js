@@ -92,84 +92,84 @@ const ApiGuide = () => {
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="database"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Required. CatMapper database name. Typical values: SocioMap or ArchaMap."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="term (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Search value. If omitted, the endpoint can return broad domain-scoped results."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="property (required when term is set)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Property searched by term. Common values: Name, CMID, Key."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="domain (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Domain label filter. If omitted, search defaults to ALLNODES behavior."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="yearStart (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Start year filter. Must be supplied together with yearEnd."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="yearEnd (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="End year filter. Must be supplied together with yearStart."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="country (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Country CMID filter (ADM0 context)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="context (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Single parent/context CMID filter."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="contexts (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Comma-separated or repeated context CMIDs for multi-context filtering."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="contextMode (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="all (default) requires all listed contexts; any requires at least one."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="dataset (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Dataset CMID filter (e.g., SD..., AD...)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="query (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="If true, returns generated Cypher + parameters instead of data."
               />
             </ListItem>
@@ -276,14 +276,14 @@ const ApiGuide = () => {
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="database"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Database name (e.g., SocioMap, ArchaMap)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="cmid"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="CatMapper ID to retrieve."
               />
             </ListItem>
@@ -379,14 +379,14 @@ const ApiGuide = () => {
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="database"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Database name (for example SocioMap or ArchaMap)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="cmid"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="CatMapper ID for the node Explore page."
               />
             </ListItem>
@@ -491,28 +491,28 @@ const ApiGuide = () => {
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="database"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Database name (e.g., SocioMap, ArchaMap)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="cmid"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Dataset CMID (e.g., SD..., AD...)."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="domain (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Domain filter. If omitted or ANY DOMAIN, defaults to CATEGORY behavior."
               />
             </ListItem>
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="children (optional)"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="If true, includes child datasets (up to 5 levels) in the request CMID set."
               />
             </ListItem>
@@ -619,7 +619,7 @@ const ApiGuide = () => {
             <ListItem sx={{ display: 'list-item' }}>
               <ListItemText
                 primary="database"
-                primaryTypographyProps={{ fontWeight: 'bold' }}
+                slotProps={{ primary: { fontWeight: 'bold' } }}
                 secondary="Database name (e.g., SocioMap, ArchaMap)."
               />
             </ListItem>

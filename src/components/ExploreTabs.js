@@ -198,6 +198,7 @@ export default function ClickTable(props) {
           columns={ccolumns}
           columnVisibilityModel={columnVisibilityModel}
           onColumnVisibilityModelChange={setColumnVisibilityModel}
+          showToolbar
           slots={{ toolbar: GridToolbar }}
           slotProps={{
             toolbar: {

@@ -161,7 +161,7 @@ const SurveyCampaign = () => {
       aria-labelledby="user-purpose-survey-title"
       maxWidth="xs"
       fullWidth
-      PaperProps={{ sx: { m: 2 } }}
+      slotProps={{ paper: { sx: { m: 2 } } }}
     >
       <DialogTitle
         id="user-purpose-survey-title"
@@ -192,7 +192,7 @@ const SurveyCampaign = () => {
                 value={option.value}
                 control={<Radio size="small" sx={{ p: 0.5 }} />}
                 label={option.label}
-                componentsProps={{ typography: { variant: "body2" } }}
+                slotProps={{ typography: { variant: "body2" } }}
                 sx={{ m: 0, minHeight: 30 }}
               />
             ))}
@@ -209,7 +209,7 @@ const SurveyCampaign = () => {
             label="Please specify"
             value={otherText}
             onChange={(event) => setOtherText(event.target.value)}
-            inputProps={{ maxLength: SURVEY_COMMENT_MAX_LENGTH }}
+            slotProps={{ htmlInput: { maxLength: SURVEY_COMMENT_MAX_LENGTH } }}
             helperText={`${otherText.length}/${SURVEY_COMMENT_MAX_LENGTH} characters`}
           />
         )}

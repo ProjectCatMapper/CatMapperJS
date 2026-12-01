@@ -51,26 +51,16 @@ const INITIAL_FORM_STATE = {
   s1_8: ""
 };
 
-const COMPACT_ADMIN_SELECT_MENU_PROPS = {
-  PaperProps: {
-    sx: {
-      "& .MuiMenuItem-root": {
-        minHeight: 26,
-        py: 0.25,
-      },
-    },
-  },
-};
-
 const mergeCompactMenuProps = (menuProps = {}) => ({
-  ...COMPACT_ADMIN_SELECT_MENU_PROPS,
   ...menuProps,
-  PaperProps: {
-    ...COMPACT_ADMIN_SELECT_MENU_PROPS.PaperProps,
-    ...menuProps.PaperProps,
-    sx: {
-      ...COMPACT_ADMIN_SELECT_MENU_PROPS.PaperProps.sx,
-      ...menuProps.PaperProps?.sx,
+  slotProps: {
+    ...menuProps.slotProps,
+    paper: {
+      ...menuProps.slotProps?.paper,
+      sx: {
+        '& .MuiMenuItem-root': { minHeight: 26, py: 0.25 },
+        ...menuProps.slotProps?.paper?.sx,
+      },
     },
   },
 });
@@ -401,7 +391,7 @@ const getRoutineDataColumns = (rows) => {
     headerName: field,
     minWidth: 160,
     flex: 1,
-    valueFormatter: ({ value }) => formatRoutineCellValue(value),
+    valueFormatter: (value) => formatRoutineCellValue(value),
   }));
 };
 
@@ -1362,7 +1352,7 @@ const Admin = ({ database }) => {
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5 }}>
         <TextField
           id={`input-${name}`}
-          inputProps={{ 'aria-labelledby': `label-${name}` }}
+          slotProps={{ htmlInput: { 'aria-labelledby': `label-${name}` } }}
           name={name}
           value={formData[name]}
           onChange={updateFormFieldValue}
@@ -1908,7 +1898,7 @@ const Admin = ({ database }) => {
                         <ListItemText
                           primary={section.label}
                           sx={{ my: 0 }}
-                          primaryTypographyProps={{ fontWeight: 700, fontSize: "0.9rem", lineHeight: 1.15 }}
+                          slotProps={{ primary: { fontWeight: 700, fontSize: "0.9rem", lineHeight: 1.15 } }}
                         />
                         <Typography variant="body2" sx={{ lineHeight: 1 }}>
                           {collapsedSections[section.label] ? "−" : "+"}
@@ -1928,7 +1918,7 @@ const Admin = ({ database }) => {
                                   ? `review proposed changes (${pendingChangeReviews.length})`
                                   : routineOptionByKey[key]?.label || key}
                                 sx={{ my: 0 }}
-                                primaryTypographyProps={{ fontSize: "0.88rem", lineHeight: 1.12 }}
+                                slotProps={{ primary: { fontSize: "0.88rem", lineHeight: 1.12 } }}
                               />
                             </ListItemButton>
                           ))}
@@ -2874,7 +2864,9 @@ const Admin = ({ database }) => {
                     checkboxSelection={false}
                     disableRowSelectionOnClick={false}
                     disableColumnResize={false}
-                    rowSelectionModel={selectedLookupUserId ? [selectedLookupUserId] : []}
+                    rowSelectionModel={{ type: 'include', ids: new Set(selectedLookupUserId ? [selectedLookupUserId] : []) }}
+                    disableRowSelectionExcludeModel
+                    showToolbar
                     slots={{ toolbar: GridToolbar }}
                     slotProps={{
                       toolbar: {
@@ -2889,7 +2881,7 @@ const Admin = ({ database }) => {
                       },
                     }}
                     onRowSelectionModelChange={(newSelection) => {
-                      const selected = Array.isArray(newSelection) ? newSelection[0] : null;
+                      const selected = newSelection.ids.values().next().value;
                       if (!selected) return;
                       const row = userLookupResults.find((item) => String(item.userid) === String(selected));
                       if (row) {
@@ -3338,14 +3330,16 @@ const Admin = ({ database }) => {
                     columns={routineDataColumns}
                     disableEval
                     checkboxSelection={isDuplicateTripletsRoutine}
-                    rowSelectionModel={isDuplicateTripletsRoutine ? selectedDuplicateTripletIds : []}
+                    rowSelectionModel={{ type: 'include', ids: new Set(isDuplicateTripletsRoutine ? selectedDuplicateTripletIds : []) }}
+                    disableRowSelectionExcludeModel
                     onRowSelectionModelChange={(newSelectionModel) => {
                       if (isDuplicateTripletsRoutine) {
-                        setSelectedDuplicateTripletIds(newSelectionModel);
+                        setSelectedDuplicateTripletIds(Array.from(newSelectionModel.ids));
                       }
                     }}
                     autoHeight
                     disableRowSelectionOnClick
+                    showToolbar
                     slots={{ toolbar: GridToolbar }}
                     initialState={{
                       pagination: {
@@ -3372,7 +3366,7 @@ const Admin = ({ database }) => {
                   sx={{ width: "100%", maxWidth: 900, mb: 2 }}
                   multiline
                   minRows={8}
-                  InputProps={{ readOnly: true }}
+                  slotProps={{ input: { readOnly: true } }}
                 />
               )}
             </Box>
@@ -3552,8 +3546,9 @@ const Admin = ({ database }) => {
                     },
                   }}
                   checkboxSelection
+                  disableRowSelectionExcludeModel
                   onRowSelectionModelChange={(newSelectionModel) => {
-                    updateSelectedUserIds(newSelectionModel);
+                    updateSelectedUserIds(Array.from(newSelectionModel.ids));
                   }}
                   getRowId={(row) => row.userid}
                 />
@@ -3701,7 +3696,7 @@ const Admin = ({ database }) => {
             label="Comment to requester (optional)"
             value={rejectComment}
             onChange={(event) => setRejectComment(event.target.value)}
-            inputProps={{ maxLength: 2000 }}
+            slotProps={{ htmlInput: { maxLength: 2000 } }}
           />
         </DialogContent>
         <DialogActions>

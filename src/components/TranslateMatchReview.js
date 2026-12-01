@@ -43,7 +43,7 @@ const TranslateMatchReview = ({
   cred,
   onRowsChange,
 }) => {
-  const [selectionModel, setSelectionModel] = useState([]);
+  const [selectionModel, setSelectionModel] = useState({ type: 'include', ids: new Set() });
   const [manualCmid, setManualCmid] = useState('');
   const [duplicateGroupId, setDuplicateGroupId] = useState('');
   const [duplicateKeepRowId, setDuplicateKeepRowId] = useState('');
@@ -358,6 +358,7 @@ const TranslateMatchReview = ({
           onFilterModelChange={(model) => setFilterModel(model)}
           density={compactTable ? 'compact' : 'standard'}
           checkboxSelection
+          disableRowSelectionExcludeModel
           rowSelectionModel={selectionModel}
           onRowSelectionModelChange={(model) => setSelectionModel(model)}
           onColumnResize={updateColumnWidth}
