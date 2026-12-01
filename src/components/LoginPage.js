@@ -68,7 +68,7 @@ const LoginPage = ({ database }) => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 sx={{ mb: 2 }}
-                InputProps={{
+                slotProps={{ input: {
                     endAdornment: (
                         <InputAdornment position="end">
                             <IconButton
@@ -81,7 +81,7 @@ const LoginPage = ({ database }) => {
                             </IconButton>
                         </InputAdornment>
                     ),
-                }}
+                } }}
             />
             <Button variant="contained" sx={{
                 backgroundColor: 'black',

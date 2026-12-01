@@ -1892,7 +1892,7 @@ export default function Tableclick({ cmid, database, tabval }) {
                       </Typography>
                     }
                     arrow
-                    componentsProps={{
+                    slotProps={{
                       tooltip: {
                         sx: {
                           backgroundColor: "rgba(255, 255, 255, 0.9)",
