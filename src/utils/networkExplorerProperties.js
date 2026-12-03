@@ -1,4 +1,5 @@
-const INTERNAL_OWNERSHIP_PROPERTIES = new Set([
+const INTERNAL_NETWORK_PROPERTIES = new Set([
+  'assertionid',
   'createdat',
   'createdbyuserid',
   'contributionid',
@@ -7,7 +8,7 @@ const INTERNAL_OWNERSHIP_PROPERTIES = new Set([
 ]);
 
 export const isNetworkExplorerPropertyVisible = (key) =>
-  !INTERNAL_OWNERSHIP_PROPERTIES.has(String(key || '').trim().toLowerCase());
+  !INTERNAL_NETWORK_PROPERTIES.has(String(key || '').trim().toLowerCase());
 
 export const getNetworkExplorerPropertyEntries = (properties = {}) =>
   Object.entries(properties).filter(([key]) => isNetworkExplorerPropertyVisible(key));
