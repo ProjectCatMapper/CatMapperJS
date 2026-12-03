@@ -146,6 +146,43 @@ describe('VisNet layout lifecycle', () => {
     expect(Network).toHaveBeenCalledTimes(1);
   });
 
+  test('shows public USES details when hovering an edge with an assertionId', () => {
+    const visData = {
+      nodes: [{ id: 1, CMID: 'AD143' }, { id: 2, CMID: 'AM21837' }],
+      edges: [{
+        id: 'uses-1',
+        from: 1,
+        to: 2,
+        type: 'USES',
+        Name: 'Ind. WMRW',
+        Key: 'Type == Ind. WMRW',
+        assertionId: 'a1b2c3d4e5f67890',
+      }],
+    };
+
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <Neo4jVisualization
+            visData={visData}
+            dropdownNodeLimit={500}
+            database="archamap"
+          />
+        </MemoryRouter>
+      );
+    });
+
+    act(() => {
+      handlers.hoverEdge({ edge: 'uses-1', event: { clientX: 100, clientY: 80 } });
+    });
+
+    expect(container.textContent).toContain('Name: Ind. WMRW');
+    expect(container.textContent).toContain('Key: Type == Ind. WMRW');
+    expect(container.textContent).toContain('type: USES');
+    expect(container.textContent).not.toContain('assertionId');
+    expect(container.textContent).not.toContain('a1b2c3d4e5f67890');
+  });
+
   test('never renders internal ownership metadata from a prebuilt tooltip', () => {
     const visData = {
       nodes: [{
