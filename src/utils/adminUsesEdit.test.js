@@ -22,14 +22,14 @@ describe('USES correction target', () => {
     expect(getUsesEditError({ ...form(), s1_2: 'AM2' })).toContain('category');
     expect(getUsesEditError(form())).toBe('');
   });
-  it('clears the old ties, property and draft when changing categories', () => {
+  it('requires a new tie but retains the property and draft when changing categories', () => {
     const next = updateUsesEditField(form(), 's1_2', 'AM2');
-    expect(next).toMatchObject({ s1_2: 'AM2', s1_4: [], s1_7: '', s1_8: '', s1_3: '' });
+    expect(next).toMatchObject({ s1_2: 'AM2', s1_4: [], s1_7: '', s1_8: 'Key', s1_3: 'Ware == Brown' });
     expect(getUsesEditError(next)).not.toBe('');
   });
-  it('does not carry a draft or property onto a different tie', () => {
-    expect(updateUsesEditField(form(), 's1_7', 2)).toMatchObject({ s1_7: 2, s1_8: '', s1_3: '' });
-    expect(updateUsesEditField(form(), 's1_8', 'Name')).toMatchObject({ s1_8: 'Name', s1_3: '' });
+  it('retains the property and draft when changing ties or properties', () => {
+    expect(updateUsesEditField(form(), 's1_7', 2)).toMatchObject({ s1_7: 2, s1_8: 'Key', s1_3: 'Ware == Brown' });
+    expect(updateUsesEditField(form(), 's1_8', 'Name')).toMatchObject({ s1_8: 'Name', s1_3: 'Ware == Brown' });
   });
   it('preserves spaces while entering a value', () => {
     expect(updateUsesEditField(form(), 's1_3', 'Type == Plain Brown ')).toHaveProperty('s1_3', 'Type == Plain Brown ');
