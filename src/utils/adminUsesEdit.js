@@ -20,10 +20,8 @@ export function getUsesEditError(form) {
 export function updateUsesEditField(form, name, value) {
   const next = { ...form, [name]: value };
   if (name === 's1_2') {
-    return { ...next, s1_4: [], s1_7: '', s1_8: '', s1_3: '' };
+    return { ...next, s1_4: [], s1_7: '' };
   }
-  if (name === 's1_7') return { ...next, s1_8: '', s1_3: '' };
-  if (name === 's1_8') return { ...next, s1_3: '' };
   return next;
 }
 

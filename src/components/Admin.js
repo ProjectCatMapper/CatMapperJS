@@ -1731,7 +1731,7 @@ const Admin = ({ database }) => {
     setFormData(prevFormData => ({
       ...prevFormData,
       ...(firstDropdownValue === "add/edit/delete USES property"
-        ? { s1_4: [], s1_8: "", s1_3: "" }
+        ? { s1_4: [] }
         : {}),
       s1_7: ""
     }));
