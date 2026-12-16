@@ -12,13 +12,14 @@ import {
   Tooltip,
   useMap,
 } from "react-leaflet";
-import MarkerClusterGroup from "@changey/react-leaflet-markercluster";
+import MarkerClusterGroup from "./MarkerClusterGroup";
 import "leaflet/dist/leaflet.css";
-import "@changey/react-leaflet-markercluster/dist/styles.min.css";
 
 import DeckGL from "@deck.gl/react";
 import { GeoJsonLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import { Map } from "react-map-gl/maplibre";
+import { setWorkerUrl } from "maplibre-gl";
+import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import {
   getPointTooltipLines,
@@ -42,6 +43,8 @@ import {
   hexToRgba,
   shouldUseDeckGlMap,
 } from "./mapDeckLayers";
+
+setWorkerUrl(mapWorkerUrl);
 
 const DIRECT_LAYER = "direct";
 
@@ -201,8 +204,8 @@ const LeafletMap = ({ layers, sourceColorMap, stringToColor, onNodeClick }) => {
       ref={mapRef}
     >
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.webp"
-        attribution='&copy; <a href="https://carto.com/">CARTO</a> contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
       <SetViewToDataBounds mapLayers={layers} />
       {layers.map((layer) =>

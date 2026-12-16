@@ -46,6 +46,48 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('the built node map loads its worker and requests vector tiles', async ({ page }) => {
+  const workerErrors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error' && message.text().includes('Worker failed to load')) {
+      workerErrors.push(message.text());
+    }
+  });
+  await page.route('https://basemaps.cartocdn.com/**', (route) => json(route, {
+    version: 8,
+    sources: {
+      basemap: { type: 'vector', tiles: ['https://tiles.example.test/{z}/{x}/{y}.mvt'], maxzoom: 10 },
+    },
+    layers: [
+      { id: 'background', type: 'background', paint: { 'background-color': '#f1f5f9' } },
+      { id: 'land', type: 'fill', source: 'basemap', 'source-layer': 'land' },
+    ],
+  }));
+  await page.route('https://tiles.example.test/**', (route) => route.fulfill({
+    status: 200, contentType: 'application/x-protobuf', body: Buffer.alloc(0),
+    headers: { 'access-control-allow-origin': '*' },
+  }));
+  const workerResponse = page.waitForResponse((response) => /maplibre-gl-worker.*\.js/.test(response.url()));
+  const tileResponse = page.waitForResponse((response) => response.url().startsWith('https://tiles.example.test/'));
+  await page.goto(`${BASE_URL}/sociomap/SM254978/map`);
+  expect((await workerResponse).status()).toBe(200);
+  expect((await tileResponse).status()).toBe(200);
+  expect(workerErrors).toEqual([]);
+});
+
+test('Leaflet maps load OpenStreetMap tiles with attribution', async ({ page }) => {
+  const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a9sAAAAASUVORK5CYII=', 'base64');
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({
+    status: 200, contentType: 'image/png', body: tile,
+  }));
+  for (const path of ['/map1', '/map2']) {
+    await page.goto(`${BASE_URL}${path}`);
+    await expect(page.locator('.leaflet-tile-loaded').first()).toBeVisible();
+    await expect(page.locator('.leaflet-control-attribution')).toContainText('OpenStreetMap');
+  }
+  await expect(page.locator('.marker-cluster').first()).toBeVisible();
+});
+
 test('category map keeps its dataset legend', async ({ page }, testInfo) => {
   await page.goto(`${BASE_URL}/sociomap/SM254978/map`);
   const legend = page.getByRole('group', { name: 'Map legend' });
