@@ -29,7 +29,7 @@ vi.mock("react-leaflet", async () => ({
   CircleMarker: (props) => { captured.circles.push(props); return <div>{props.children}</div>; },
   useMap: () => ({ fitBounds: vi.fn() }),
 }));
-vi.mock("@changey/react-leaflet-markercluster", () => ({
+vi.mock("./MarkerClusterGroup", () => ({
   default: ({ children }) => <div>{children}</div>,
 }));
 

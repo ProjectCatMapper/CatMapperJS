@@ -28,7 +28,7 @@ const Sociomap_1 = () => {
   return (
     <MapContainer center={[20, 0]} zoom={2} className="map-view">
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.webp"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
       {data.map((point, index) => (
